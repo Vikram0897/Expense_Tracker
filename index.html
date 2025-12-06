@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker V3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginBox" class="auth-box">
+    <h2>Login</h2>
+    <input id="loginUser" type="text" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>No account? <a onclick="showSignup()">Signup</a></p>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signupBox" class="auth-box hidden">
+    <h2>Create Account</h2>
+    <input id="newUser" type="text" placeholder="New Username">
+    <input id="newPass" type="password" placeholder="New Password">
+    <button onclick="signup()">Signup</button>
+    <p>Already have an account? <a onclick="showLogin()">Login</a></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden container">
+
+    <div class="top-bar">
+      <h1>Expense Tracker</h1>
+      <button onclick="logout()" class="logout">Logout</button>
+    </div>
+
+    <!-- Add Entry -->
+    <div class="add-box">
+      <input id="desc" type="text" placeholder="Description (Ex: Salary, Pizza, Uber)">
+      <input id="amount" type="number" placeholder="Amount (+Income / -Expense)">
+      <button onclick="addEntry()">Add</button>
+    </div>
+
+    <!-- Balance -->
+    <div class="balance">
+      <h2>Balance: <span id="balance">₹0</span></h2>
+    </div>
+
+    <!-- Entries -->
+    <h2 style="margin-top:20px;">Your Transactions</h2>
+    <ul id="entryList"></ul>
+
+    <!-- Summary -->
+    <div class="summary-box">
+      <h2>Category Summary</h2>
+      <ul id="summaryList"></ul>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
